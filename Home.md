@@ -46,18 +46,18 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
 
 # Supported devices
 
-The devices below ship a bootloader that trusts the AOSP test key. Hardware released from 2026 on is patched and not supported.[^patched]
+The devices below ship a bootloader that trusts the AOSP test key. Hardware released from 2026 on is patched and not supported. ‡
 
 | Device | Notes |
 |---|---|
 | Legion Tab Y700 2nd, 3rd Gen | Full support |
-| Legion Tab Y700 4th Gen | ZUXOS `1.5.10.138` and earlier[^cutoff] |
+| Legion Tab Y700 4th Gen | ZUXOS `1.5.10.138` and earlier † |
 | Yoga Pad Pro AI / Yoga Tab Plus AI | Full support |
 | Xiaoxin Pad Pro GT / Yoga Tab 11.1 AI | Full support |
 
-[^patched]: Devices released in 2026 or later (for example the Y700 5th Gen) ship with the AOSP test key removed from the ABL trust path at the factory, so the vulnerability LTBox relies on is no longer exploitable on them.
+**‡ Patched hardware.** Devices released in 2026 or later (for example the Y700 5th Gen) ship with the AOSP test key removed from the ABL trust path at the factory, so the vulnerability LTBox relies on is no longer exploitable on them.
 
-[^cutoff]: ZUXOS `1.5.10.183` ships an updated ABL that swaps the embedded `AvbRSAPublicKey` from the AOSP test key to the Y700 5th Gen production RSA-4096 key, so `1.5.10.138` is the last vulnerable build for the Y700 4th Gen.
+**† Y700 4th Gen cutoff.** ZUXOS `1.5.10.183` ships an updated ABL that swaps the embedded `AvbRSAPublicKey` from the AOSP test key to the Y700 5th Gen production RSA-4096 key, so `1.5.10.138` is the last vulnerable build for the Y700 4th Gen.
 
 # Reference
 
