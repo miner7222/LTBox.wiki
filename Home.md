@@ -15,8 +15,7 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
 
 - **[Connecting a Device](Connecting-a-Device)** — install the drivers and connect your tablet. Read this first.
 - **[Install Other Region Firmware](Install-Other-Region-Firmware)** — put global firmware on a China device, or the reverse.
-- **[Install S
-ame Region Firmware](Install-Same-Region-Firmware)** — reinstall or restore firmware for your device's original region.
+- **[Install Same Region Firmware](Install-Same-Region-Firmware)** — reinstall or restore firmware for your device's original region.
 
 ## Supported devices
 
