@@ -60,6 +60,10 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
 | Yoga Pad Pro AI / Yoga Tab Plus AI | Full support |
 | Xiaoxin Pad Pro GT / Yoga Tab 11.1 AI | Full support |
 
+## Reference
+
+- **[How It Works](How-It-Works)** — the technology behind region conversion, rooting, anti-rollback bypass, and EDL flashing.
+
 ## Links
 
 - [Latest release](https://github.com/miner7222/LTBox/releases/latest)
