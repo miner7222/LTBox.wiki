@@ -1,8 +1,6 @@
-# How It Works
-
 This page explains the technology behind LTBox in more detail. You do not need to read it to use the tool, but it helps to understand what happens during each operation.
 
-## The core idea: a trusted test key
+# The core idea: a trusted test key
 
 Android Verified Boot (AVB) protects the boot chain. Each signed image (such as `vbmeta`, `boot`, or `vendor_boot`) carries a signature, and the bootloader only runs an image when that signature matches a public key it trusts. On a locked device this normally stops you from flashing modified images.
 
@@ -10,7 +8,7 @@ The affected Lenovo tablets ship a bootloader (ABL) that trusts the **AOSP test 
 
 LTBox builds on this single fact. After it changes an image, it rebuilds the AVB metadata so the locked bootloader still trusts the result: `vbmeta` and signed boot images are signed again with the AOSP test key, and hash-only images (like `vendor_boot`) get a fresh AVB hash footer. LTBox uses the embedded test-key specifications from `avbtool-rs` (`testkey_rsa2048` / `testkey_rsa4096`), so no external key file is needed.
 
-## Region conversion
+# Region conversion
 
 Lenovo sells the same hardware as a China (**PRC**) model and a Global (**ROW**) model. The two builds differ in a region marker stored inside `vendor_boot.img`.
 
@@ -23,7 +21,7 @@ LTBox converts between regions like this:
 
 The result is a matched `vendor_boot.img` + `vbmeta.img` pair for the new region that the bootloader still accepts.
 
-## Rooting
+# Rooting
 
 Rooting injects a root provider into the boot image and re-signs it. LTBox picks the right image and method for each provider:
 
@@ -35,7 +33,7 @@ For the KernelSU family there is also an optional **GKI mode**: instead of the L
 
 After patching, the image is repacked and re-signed with the AVB test key. The device boots the modified image because the bootloader trusts that signature. **Unroot** simply restores the stock boot image that LTBox backed up before rooting.
 
-## Anti-rollback bypass
+# Anti-rollback bypass
 
 AVB also has a rollback index: a number that only goes up. The bootloader refuses to boot an image whose rollback index is lower than the value the device has already committed. This is what normally blocks downgrades.
 
@@ -48,7 +46,7 @@ LTBox handles it like this:
    - **Ignore** — leave the rollback index alone.
 3. **Update.** When a patch is needed, the chained images are re-signed (or given a fresh hash footer) with a rollback index that matches the device, so the bootloader no longer sees them as "older" builds.
 
-## The flashing pipeline
+# The flashing pipeline
 
 All writes to the device go through Qualcomm **EDL** (Emergency Download, also called 9008) mode. A full flash uses these steps:
 
