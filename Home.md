@@ -1,19 +1,12 @@
-<!--
-  GitHub Wiki home page. Screenshots referenced as images/N.png.
-  Upload the screenshots into the wiki repo (or an images/ folder) first.
--->
-
-# LTBox Wiki
-
 LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. It can switch firmware between the **PRC** (China) and **ROW** (Global) regions, root and unroot the device, bypass anti-rollback, and read or write partitions over EDL (9008) mode.
 
 > ⚠️ **Educational purposes only.** Modifying firmware can brick your device, cause data loss, or void your warranty. You use LTBox at your own risk.
 
 ![LTBox dashboard](https://github.com/user-attachments/assets/fc9394ca-2cb0-47bf-8afe-662efe986f98)
 
-## Quick Start
+# Quick Start
 
-### 🪟 Windows — `x86_64` / `arm64`
+## 🪟 Windows — `x86_64` / `arm64`
 
 1. Download the [latest release](https://github.com/miner7222/LTBox/releases/latest) and extract the zip (no spaces or special characters in the path).
 2. Double-click **`ltbox.exe`**.
@@ -21,7 +14,7 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
 
 > **Qualcomm USB drivers:** the dashboard shows an "Install drivers" banner when the Qualcomm USB drivers are missing. Clicking it downloads and installs the latest `qcom-usb-kernel-drivers` release from GitHub via `pnputil`. Run LTBox as Administrator the first time so `pnputil` can land the `.inf` files.
 
-### 🐧 Linux — `x86_64` / `aarch64`
+## 🐧 Linux — `x86_64` / `aarch64`
 
 1. Install the runtime dependencies (Debian/Ubuntu shown — adapt for your distro):
    ```bash
@@ -45,13 +38,13 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
    This drops a `.desktop` file under `~/.local/share/applications/` and the SVG icon under `~/.local/share/icons/hicolor/scalable/apps/`. GNOME / KDE pick it up within a few seconds. Re-run after moving the binary.
 6. Run `./ltbox`.
 
-## Guides
+# Guides
 
 - **[Connecting a Device](Connecting-a-Device)** — install the drivers and connect your tablet. Read this first.
 - **[Install Other Region Firmware](Install-Other-Region-Firmware)** — put global firmware on a China device, or the reverse.
 - **[Install Same Region Firmware](Install-Same-Region-Firmware)** — reinstall or restore firmware for your device's original region.
 
-## Supported devices
+# Supported devices
 
 | Device | Notes |
 |---|---|
@@ -60,11 +53,11 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
 | Yoga Pad Pro AI / Yoga Tab Plus AI | Full support |
 | Xiaoxin Pad Pro GT / Yoga Tab 11.1 AI | Full support |
 
-## Reference
+# Reference
 
 - **[How It Works](How-It-Works)** — the technology behind region conversion, rooting, anti-rollback bypass, and EDL flashing.
 
-## Links
+# Links
 
 - [Latest release](https://github.com/miner7222/LTBox/releases/latest)
 - [Main repository](https://github.com/miner7222/LTBox)
