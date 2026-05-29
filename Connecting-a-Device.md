@@ -1,8 +1,6 @@
-# Connecting a Device
-
 Most tasks in LTBox only work while a device is connected. This page shows how to set up the drivers and connect your tablet.
 
-## Install the Qualcomm USB drivers (Windows)
+# Install the Qualcomm USB drivers (Windows)
 
 If LTBox shows that the required drivers are missing, you will see the **"Qualcomm USB drivers are missing"** banner on the dashboard.
 
@@ -13,7 +11,7 @@ If LTBox shows that the required drivers are missing, you will see the **"Qualco
 3. LTBox downloads and installs the drivers from the official [qualcomm/qcom-usb-kernel-drivers](https://github.com/qualcomm/qcom-usb-kernel-drivers) release.
 4. When the log says the install finished, **reboot your PC once**. This is recommended.
 
-## Connect the device
+# Connect the device
 
 1. On the tablet, open **Developer options** and turn on **USB debugging**.
 2. Connect the tablet to your PC and start LTBox.
@@ -21,7 +19,7 @@ If LTBox shows that the required drivers are missing, you will see the **"Qualco
 
 ![adb](https://github.com/user-attachments/assets/d7738508-882b-4d62-87b4-02ef94559ff6)
 
-### If you see an adb server conflict
+## If you see an adb server conflict
 
 If the dashboard shows:
 
@@ -31,7 +29,7 @@ click the **Kill Server** button next to the message. This stops the other adb s
 
 ![server](https://github.com/user-attachments/assets/6bc51742-8d53-43ca-8e8b-07335718a553)
 
-## Confirm the connection
+# Confirm the connection
 
 When the dashboard shows your device information (Model, RAM, Storage, Slot, Anti-Rollback, Firmware), the device is connected.
 
