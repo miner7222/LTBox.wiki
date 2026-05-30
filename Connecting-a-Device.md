@@ -6,10 +6,9 @@ If LTBox shows that the required drivers are missing, you will see the **"Qualco
 
 ![driver](https://github.com/user-attachments/assets/441cdea0-3301-4773-b73b-77ba210791fd)
 
-1. Close LTBox, then run it again **as Administrator**.
-2. Click the **Download & Install** button.
-3. LTBox downloads and installs the drivers from the official [qualcomm/qcom-usb-kernel-drivers](https://github.com/qualcomm/qcom-usb-kernel-drivers) release.
-4. When the log says the install finished, **reboot your PC once**. This is recommended.
+1. Click the **Download & Install** button.
+2. LTBox downloads and installs the drivers from the official [qualcomm/qcom-usb-userspace-drivers](https://github.com/qualcomm/qcom-usb-userspace-drivers) release.
+3. When the log says the install finished, **reboot your PC once**. This is recommended.
 
 # Connect the device
 
