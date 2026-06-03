@@ -52,12 +52,12 @@ The devices below ship a bootloader that trusts the AOSP test key. Hardware rele
 |---|---|
 | Legion Tab Y700 2nd, 3rd Gen | Full support |
 | Legion Tab Y700 4th Gen | ZUXOS `1.5.10.138` and earlier † |
-| Yoga Pad Pro AI / Yoga Tab Plus AI | Full support |
+| Yoga Pad Pro AI / Yoga Tab Plus AI | ZUI `17.5.10.309` and earlier † |
 | Xiaoxin Pad Pro GT / Yoga Tab 11.1 AI | Full support |
 
 **‡ Patched hardware.** Devices released in 2026 or later (for example the Y700 5th Gen) ship with the AOSP test key removed from the ABL trust path at the factory, so the vulnerability LTBox relies on is no longer exploitable on them.
 
-**† Y700 4th Gen cutoff.** ZUXOS `1.5.10.183` ships an updated ABL that swaps the embedded `AvbRSAPublicKey` from the AOSP test key to the Y700 5th Gen production RSA-4096 key, so `1.5.10.138` is the last vulnerable build for the Y700 4th Gen.
+**† Cutoff.** Some models received an OTA that replaces the `AvbRSAPublicKey` embedded in the ABL from the AOSP test key to a new key.
 
 # Reference
 
