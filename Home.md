@@ -12,7 +12,7 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
 2. Double-click **`ltbox.exe`**.
 3. Pick a task from the sidebar and follow the wizard.
 
-> **Qualcomm USB drivers:** the dashboard shows an "Install drivers" banner when the Qualcomm USB drivers are missing. Clicking it downloads and installs the latest `qcom-usb-kernel-drivers` release from GitHub via `pnputil`. Run LTBox as Administrator the first time so `pnputil` can land the `.inf` files.
+> **Qualcomm USB drivers:** when they're missing, the dashboard shows a **Qualcomm USB drivers are missing** banner. Click **Install** and LTBox downloads the signed [`qcom-usb-userspace-drivers`](https://github.com/qualcomm/qcom-usb-userspace-drivers) release and runs its installer — approve the Windows UAC prompt when it appears. A reboot is recommended afterward.
 
 ## 🐧 Linux — `x86_64` / `aarch64`
 
@@ -38,15 +38,30 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
    This drops a `.desktop` file under `~/.local/share/applications/` and the SVG icon under `~/.local/share/icons/hicolor/scalable/apps/`. GNOME / KDE pick it up within a few seconds. Re-run after moving the binary.
 6. Run `./ltbox`.
 
+## 🍎 macOS — universal (Apple Silicon + Intel)
+
+> Requires macOS 11 (Big Sur) or later.
+
+1. Download the [latest release](https://github.com/miner7222/LTBox/releases/latest) macOS tarball (`LTBox-macos_universal-*.tar.gz`) and extract it (`tar -xzf LTBox-macos_universal-*.tar.gz`).
+2. (Optional) Move **`LTBox.app`** to `/Applications`.
+3. The bundle is ad-hoc signed, so Gatekeeper blocks the first launch. Clear the quarantine once, either way:
+   - **right-click `LTBox.app` → Open**, then confirm in the dialog, **or**
+   - run `xattr -dr com.apple.quarantine /path/to/LTBox.app`.
+4. Open **`LTBox.app`**, pick a task from the sidebar, and follow the wizard.
+
+> No separate USB driver setup is needed on macOS — the Qualcomm 9008 (EDL) and ADB devices are reached directly through the bundled libusb. Replug a device if it isn't detected.
+
 # Guides
 
 - **[Connecting a Device](Connecting-a-Device)** — install the drivers and connect your tablet. Read this first.
 - **[Install Other Region Firmware](Install-Other-Region-Firmware)** — put global firmware on a China device, or the reverse.
 - **[Install Same Region Firmware](Install-Same-Region-Firmware)** — reinstall or restore firmware for your device's original region.
+- **[Root a Device](Root-a-Device)** — root your tablet without unlocking the bootloader.
+- **[Unroot a Device](Unroot-a-Device)** — restore the stock boot image from your root backup.
 
 # Supported devices
 
-The devices below ship a bootloader that trusts the AOSP test key. Hardware released from 2026 on is patched and not supported. ‡
+The devices below ship a bootloader that trusts the AOSP test key. Hardware released from 2026 on has this vulnerability patched. ‡
 
 | Device | ZUXOS | ZUI |
 |---|---|---|
@@ -56,13 +71,20 @@ The devices below ship a bootloader that trusts the AOSP test key. Hardware rele
 | Legion Tab Y700 3rd Gen | `1.5.10.236` and earlier † | `17.5.10.170` and earlier † |
 | Legion Tab Y700 4th Gen | `1.5.10.138` and earlier † | NONE |
 
-**‡ Patched hardware.** Devices released in 2026 or later (for example the Y700 5th Gen) ship with the AOSP test key removed from the ABL trust path at the factory, so the vulnerability LTBox relies on is no longer exploitable on them.
+**‡ Patched hardware.** Devices released in 2026 or later ship with the AOSP test key removed from the ABL trust path at the factory, so the vulnerability LTBox relies on is no longer exploitable on them.
 
 **† Cutoff.** Some models received an OTA that replaces the `AvbRSAPublicKey` embedded in the ABL from the AOSP test key to a new key.
+
+On some 2026 hardware the above vulnerability is gone, but a new GBL exploit lets unsigned code run through `efisp` — LTBox supports most features on the device below through that path.
+
+| Device | ZUXOS | ZUI |
+|---|---|---|
+| Legion Tab Y700 5th Gen | Full support | Full support |
 
 # Reference
 
 - **[How It Works](How-It-Works)** — the technology behind region conversion, rooting, anti-rollback bypass, and EDL flashing.
+- **[Troubleshooting](Troubleshooting)** — fixes for known issues (TEE repair, Play Integrity, Widevine).
 
 # Links
 
