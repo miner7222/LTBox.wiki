@@ -12,7 +12,7 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
 2. Double-click **`ltbox.exe`**.
 3. Pick a task from the sidebar and follow the wizard.
 
-> **Qualcomm USB drivers:** when they're missing, the dashboard shows a **Qualcomm USB drivers are missing** banner. Click **Install** and LTBox downloads the signed [`qcom-usb-userspace-drivers`](https://github.com/qualcomm/qcom-usb-userspace-drivers) release and runs its installer — approve the Windows UAC prompt when it appears. A reboot is recommended afterward.
+> **Qualcomm USB drivers:** LTBox can use either the **kernel** or the **userspace** Qualcomm USB driver, switchable in **Settings → Qualcomm USB driver**. Windows defaults to the **kernel** driver (the same one QFIL uses, so you can switch between the two tools without reinstalling). When the selected driver is missing, the dashboard shows a driver banner — click **Install** and LTBox downloads the matching signed release ([`qcom-usb-kernel-drivers`](https://github.com/qualcomm/qcom-usb-kernel-drivers) or [`qcom-usb-userspace-drivers`](https://github.com/qualcomm/qcom-usb-userspace-drivers)) and runs its installer; approve the Windows UAC prompt when it appears. A reboot is recommended afterward.
 
 ## 🐧 Linux — `x86_64` / `aarch64`
 
@@ -37,6 +37,8 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
    ```
    This drops a `.desktop` file under `~/.local/share/applications/` and the SVG icon under `~/.local/share/icons/hicolor/scalable/apps/`. GNOME / KDE pick it up within a few seconds. Re-run after moving the binary.
 6. Run `./ltbox`.
+
+> **EDL driver mode (Linux):** the udev rules above cover ADB access and the **userspace** EDL path. On Debian-based distros LTBox defaults to the **kernel** EDL driver (Qualcomm's `qud` package) and offers to install it from the dashboard banner via `pkexec`. Non-Debian distros stay on userspace. Switch modes anytime in **Settings → Qualcomm USB driver**.
 
 ## 🍎 macOS — universal (Apple Silicon + Intel)
 
