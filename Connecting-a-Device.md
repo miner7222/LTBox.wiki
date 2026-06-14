@@ -2,12 +2,12 @@ Most tasks in LTBox only work while a device is connected. This page shows how t
 
 # Install the Qualcomm USB drivers (Windows)
 
-If LTBox shows that the required drivers are missing, you will see the **"Qualcomm USB drivers are missing"** banner on the dashboard.
+LTBox can use either the **kernel** or the **userspace** Qualcomm USB driver, selectable in **Settings → Qualcomm USB driver**. Windows defaults to the **kernel** driver — the same one QFIL uses, so you can switch between the two tools without reinstalling. If the selected driver is missing, the dashboard shows a driver banner.
 
 ![driver](https://github.com/user-attachments/assets/441cdea0-3301-4773-b73b-77ba210791fd)
 
 1. Click the **Download & Install** button.
-2. LTBox downloads and installs the drivers from the official [qualcomm/qcom-usb-userspace-drivers](https://github.com/qualcomm/qcom-usb-userspace-drivers) release.
+2. LTBox downloads and installs the matching official release — [qualcomm/qcom-usb-kernel-drivers](https://github.com/qualcomm/qcom-usb-kernel-drivers) for kernel mode, [qualcomm/qcom-usb-userspace-drivers](https://github.com/qualcomm/qcom-usb-userspace-drivers) for userspace mode — and runs its installer (approve the Windows UAC prompt).
 3. When the log says the install finished, **reboot your PC once**. This is recommended.
 
 # Connect the device
