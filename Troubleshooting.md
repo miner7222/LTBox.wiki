@@ -1,5 +1,16 @@
 This page collects fixes for known issues. More will be added over time.
 
+# LTBox crashes on launch or shows a blank window (Windows)
+
+On some gaming/hybrid-GPU laptops the GPU's OpenGL driver crashes when LTBox starts. LTBox defaults to the DirectX 12 renderer on Windows to avoid this, but if it still won't start:
+
+- Launch it once in software safe-mode from a terminal in the LTBox folder:
+  ```powershell
+  $env:ICED_BACKEND = "tiny-skia"; .\ltbox.exe
+  ```
+- Or force a specific GPU backend with `WGPU_BACKEND` (`dx12`, `vulkan`, or `gl`).
+- Forcing LTBox onto the discrete GPU in **Windows → Settings → Display → Graphics** also avoids the integrated GPU's faulty driver.
+
 # Repair a damaged TEE
 
 > This guide is for the **Legion Tab Y700 5th Gen (TB323FU)**.
