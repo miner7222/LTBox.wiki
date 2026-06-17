@@ -67,7 +67,7 @@ The devices below ship a bootloader that trusts the AOSP test key. Hardware rele
 
 | Device | ZUXOS | ZUI |
 |---|---|---|
-| Legion Tab Y700 2nd Gen | Full support | Full support |
+| Legion Tab Y700 2nd Gen | Full support | `17.0.339` and earlier † |
 | Xiaoxin Pad Pro GT / Yoga Tab 11.1 AI | `1.5.04.428` and earlier † | `17.5.04.059` and earlier † |
 | Yoga Pad Pro AI / Yoga Tab Plus AI | `1.5.10.186` and earlier † | `17.5.10.096` and earlier † |
 | Legion Tab Y700 3rd Gen | `1.5.10.236` and earlier † | `17.5.10.170` and earlier † |
