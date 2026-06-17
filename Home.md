@@ -51,6 +51,8 @@ LTBox is a tool for flashing and modifying firmware on certain Lenovo tablets. I
    - run `xattr -dr com.apple.quarantine /path/to/LTBox.app`.
 4. Open **`LTBox.app`**, pick a task from the sidebar, and follow the wizard.
 
+> **Still won't open / "LTBox was blocked"?** macOS may still block the app even after the steps above. Open **System Settings → Privacy & Security**, scroll down to the **Security** section, and click **Open Anyway** next to the *"LTBox" was blocked to protect your Mac* message, then confirm with Touch ID or your password.
+
 > No separate USB driver setup is needed on macOS — the Qualcomm 9008 (EDL) and ADB devices are reached directly through the bundled libusb. Replug a device if it isn't detected.
 
 # Guides
