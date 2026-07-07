@@ -21,6 +21,8 @@ LTBox converts between regions like this:
 
 The result is a matched `vendor_boot.img` + `vbmeta.img` pair for the new region that the bootloader still accepts.
 
+Since v3.1.4, this also works when the target firmware has already fixed the test-key ABL vulnerability but the device's currently installed firmware has not. LTBox backs up the device's current `abl`, converts the region, re-signs only the needed AVB chain partitions with the AOSP test key, flashes the firmware, then overlays the re-signed partitions and restores the backed-up `abl`. The device keeps its test-key-trusting bootloader, so the converted firmware can still boot on a locked device.
+
 # Rooting
 
 Rooting injects a root provider into the boot image and re-signs it. LTBox picks the right image and method for each provider:
